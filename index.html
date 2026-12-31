@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerchio sul piano verticale xz in assonometria isometrica</title>
+<meta name="claude:search" content="Animazione passo passo della costruzione di un cerchio sul piano verticale xz in assonometria isometrica con squadre e compasso (ovale a quattro centri), valida anche in monometrica con asse x a 30 gradi e altezze reali. Si avanza tra le fasi e si possono ascoltare le indicazioni.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eef2;--paper:#fff;--ink:#17222e;--thin:#8894a0;--now:#7b3fd1;--red:#d11f1f;--box:#e58e12;--sq:#2492d1;--f1:#34d058;--f2:#66dc82;--f3:#9ceaac;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f161d;--paper:#18222c;--ink:#eef3f7;--thin:#7f8d9b;--now:#c19bff;--red:#ff6b6b;--box:#ffb04a;--sq:#55b6ee;--f1:#17662c;--f2:#22823b;--f3:#35a04f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f161d;--paper:#18222c;--ink:#eef3f7;--thin:#7f8d9b;--now:#c19bff;--red:#ff6b6b;--box:#ffb04a;--sq:#55b6ee;--f1:#17662c;--f2:#22823b;--f3:#35a04f}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.55 'Atkinson Hyperlegible',Verdana,sans-serif}
+main{max-width:1500px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,5fr) minmax(0,2fr)}
+h1{grid-column:1/-1;margin:0;font-size:1.6rem}
+svg{width:100%;max-height:86vh;background:var(--paper);border-radius:6px}
+h2{font-size:1.3rem;margin:.2em 0}
+button,select{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--ink);color:var(--paper)}button:disabled{opacity:.35}:focus-visible{outline:3px solid var(--sq)}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#tip{border-left:5px solid var(--sq);padding-left:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+text{fill:var(--ink);font-size:17px;font-weight:700}
+</style></head><body><main>
+<h1>Cerchio sul piano verticale xz in assonometria isometrica</h1>
+<svg id="s" viewBox="-270 110 900 550" role="img" aria-label="Disegno della costruzione"></svg>
+<section>
+<div aria-live="polite"><div id="n"></div><h2 id="t"></h2><p id="d"></p><p id="tip"></p></div>
+<div class="r"><button id="prev">Indietro</button><button id="next" class="p">Avanti</button><button id="again">Rivedi il passo</button></div>
+<div class="r"><button id="say">🔊 Leggi ad alta voce</button><button id="stop">Ferma voce</button>
+<label>Velocità <select id="rate"><option value="0.75">Lenta</option><option value="0.95" selected>Normale</option><option value="1.2">Veloce</option></select></label></div>
+<label><input type="checkbox" id="auto"> Leggi automaticamente ogni nuovo passo</label>
+<p id="msg" role="status"></p>
+</section></main>
+<script>
+const $=i=>document.getElementById(i),c=Math.cos(Math.PI/6),k=40;
+const P=(x,z)=>[240+k*x*c,620-k*(x*.5+z)],M=(x,z)=>[-230+k*x,540-k*z];
+const Q={1:[0,8],2:[8,8],3:[8,0],4:[0,0],A:[0,4],B:[8,4],C:[4,8],D:[4,0],O:[4,4]};
+const V={X:P(8/3,8/3),Y:P(16/3,16/3),ax:P(9.6,0),az:P(0,9.8)};
+for(const n in Q){V[n]=P(...Q[n]);V['p'+n]=M(...Q[n])}
+const W=(a,b,q=0,y='t')=>({o:'l',a:V[a],b:V[b],q,y});
+const many=(s,y,pre='')=>s.split(' ').map(e=>W(pre+e[0],pre+e[1],0,y));
+const R=(ce,r,a0,a1,b)=>({o:'a',c:V[ce],r:r*k,a0,a1,b});
+const T=(a,b,to,ang)=>({o:'m',a:V['p'+a],b:V['p'+b],c:V[to],ang});
+const D=(a,b,dx,dy,s)=>({o:'d',a:V['p'+a],b:V['p'+b],dx,dy,s});
+const r1=8/(2*Math.sqrt(3)),r2=8*c;
+const S=[
+['Il quadrato circoscritto','Disegniamo in vera grandezza il quadrato 1 2 3 4, di lato 8 centimetri, uguale al diametro della circonferenza.','Il quadrato circoscritto tocca la circonferenza in quattro punti.',[...many('12 23 34 41','o','p'),D('4','3',0,38,'8')],['p1','p2','p3','p4']],
+['Diagonali e mediane','Traccia le diagonali 1 3 e 2 4: si incontrano nel centro O. Per O traccia le mediane A B e C D.','A, B, C e D sono i punti medi dei lati.',many('13 24 AB CD','t','p'),['pO','pA','pB','pC','pD']],
+['La circonferenza in vera grandezza','Punta il compasso in O, con raggio O A di 4 centimetri, e disegna la circonferenza.','La circonferenza passa per A, B, C e D.',[R('pO',4,180,0,1),R('pO',4,0,-180,1)]],
+['Gli assi x e z','Segna il punto 4. Traccia l’asse x con la squadra a 30 gradi verso destra e l’asse z verticale.','Vale in isometrica e anche in monometrica, se l’asse x è inclinato di 30 gradi.',[W('4','ax',1),W('4','az','v')],['4']],
+['Il compasso riporta 3 e 1','Apri il compasso sul lato 4 3, punta in 4 sull’assonometria e segna 3 sull’asse x. Poi riporta 4 1 sull’asse z.','I lati restano di 8 centimetri. In monometrica vale solo se le altezze non sono ridotte.',[T(4,3,4,-30),T(4,1,4,-90)],['3','1']],
+['Il rombo 1 2 3 4','Per 1 traccia la parallela all’asse x e per 3 la parallela all’asse z: si incontrano in 2.','Il quadrato verticale diventa un rombo.',[W('1','2',1,'o'),W('3','2','v','o'),W('4','3',0,'o'),W('4','1',0,'o')],['2']],
+['Le diagonali del rombo','Traccia le diagonali 4 2 e 1 3. Il loro incontro è il centro O.','La diagonale 4 2 è quella lunga.',[W('4','2'),W('1','3')],['O']],
+['Le mediane','Per O traccia la parallela all’asse x e la parallela all’asse z: trovi A, B, C e D.','Sono i punti medi dei lati, dove la curva tocca il rombo.',[W('A','B',1),W('D','C','v')],['A','B','C','D']],
+['I centri X e Y','Unisci il vertice 1 con D e con B. Le due linee incontrano la diagonale 4 2 nei punti X e Y.','Si parte da 1, un vertice dell’angolo ottuso.',[W('1','D',0,'r'),W('1','B',0,'r')],['X','Y']],
+['Arco piccolo in basso','Punta in X con raggio X A, uguale a X D, e traccia l’arco da A a D.','L’arco tocca il rombo in A e in D.',[R('X',r1,180,300,1)]],
+['Arco piccolo in alto','Punta in Y con la stessa apertura, Y B, e traccia l’arco da B a C.','Y B è uguale a X A.',[R('Y',r1,0,120,1)]],
+['Primo arco grande','Punta nel vertice 1 con raggio 1 D e traccia l’arco da D a B.','Il raccordo con gli archi piccoli è senza spigoli.',[R('1',r2,-60,0,1)]],
+['Secondo arco grande','Punta nel vertice 3 con raggio 3 A, uguale a 1 D, e traccia l’arco da C ad A.','La curva ora è chiusa.',[R('3',r2,120,180,1)]],
+['Il cerchio sul piano xz','Il cerchio verticale è completo: in assonometria appare come un’ellisse, approssimata con un ovale a quattro centri.','La stessa costruzione vale in monometrica con asse x a 30 gradi e altezze in grandezza reale.',[]]];
+let i=0,raf,run=0;
+const el=(n,a,p=$('s'))=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const j in a)e.setAttribute(j,a[j]);p.appendChild(e);return e};
+const line=(a,b,col,w,x={},p)=>el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:`var(${col})`,'stroke-width':w,...x},p);
+const txt=(s,x,y,st='')=>{el('text',{x,y,style:st}).textContent=s};
+const poly=(s,f,o=1)=>el('polygon',{points:[...s].map(n=>V[n]).join(' '),fill:f,'fill-opacity':o});
+const at=(p,r,g)=>[p[0]+r*Math.cos(g),p[1]+r*Math.sin(g)],mix=(a,b,t)=>a+(b-a)*t,mid=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)],cl=v=>Math.max(0,Math.min(1,v));
+function compass(n,p){const d=Math.hypot(p[0]-n[0],p[1]-n[1])||1,Lg=Math.max(150,d*.65),h=Math.sqrt(Lg*Lg-d*d/4);
+ let ux=(p[1]-n[1])/d,uy=-(p[0]-n[0])/d;if(uy>0){ux=-ux;uy=-uy}
+ const o=[(n[0]+p[0])/2+ux*h,(n[1]+p[1])/2+uy*h];
+ line(o,n,'--sq',6);line(o,p,'--sq',6);line(o,[o[0]+ux*26,o[1]+uy*26],'--ink',7);
+ el('circle',{cx:o[0],cy:o[1],r:8,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':3});
+ el('circle',{cx:n[0],cy:n[1],r:3,fill:'var(--ink)'});el('circle',{cx:p[0],cy:p[1],r:4,fill:'var(--now)'})}
+function square(s,m){const q=s.q,a=s.a,o=(1-m)*70,l=q=='v'?300:270;let p,base;
+ if(q==2){p=[a,[a[0]-l*c,a[1]],[a[0]-l*c,a[1]-l/2]];base=[a[0]-l*c,a[0],a[1]]}
+ else if(q==1){p=[a,[a[0]+l*c,a[1]],[a[0]+l*c,a[1]-l/2]];base=[a[0],a[0]+l*c,a[1]]}
+ else{const x=a[0]+l/2,y=a[1]+5;p=[[x,y],[x-l/2,y],[x-l/2,y-l*c]];base=[x-l/2-20,x+20,y]}
+ const g=el('g',{transform:`translate(${o},${o/3})`,opacity:m});
+ el('polygon',{points:p.join(' '),fill:'var(--sq)','fill-opacity':.2,stroke:'var(--sq)','stroke-width':1.5},g);
+ el('polygon',{points:`${base[0]},${base[2]} ${base[1]},${base[2]} ${(base[0]+base[1])/2},${base[2]+40}`,fill:'var(--sq)','fill-opacity':.4},g)}
+function arc(ce,r,g0,g1,col,w){if(Math.abs(g1-g0)<.001)return;el('path',{d:`M${at(ce,r,g0)}A${r} ${r} 0 0 ${g1>g0?1:0} ${at(ce,r,g1)}`,fill:'none',stroke:`var(${col})`,'stroke-width':w})}
+function op(s,u,cur,tool){if(u<=0)return;
+ if(s.o=='l'){const q=s.q,d=q?cl((u-.4)/.6):u;
+  if(d>0){const e=mid(s.a,s.b,d),y=s.y;
+   if(y=='h'){line(s.a,e,'--paper',5);line(s.a,e,cur?'--now':'--ink',3,{'stroke-dasharray':'11 7'})}
+   else line(s.a,e,cur?'--now':y=='v'?'--ink':y=='o'?'--box':y=='r'?'--red':'--thin',y=='v'?3.2:y=='o'?(cur?4:2):cur?2.5:1.3)}
+  if(q&&tool)square(s,cl(u/.4))}
+ else if(s.o=='a'){const g0=-s.a0*Math.PI/180,g=mix(g0,-s.a1*Math.PI/180,u);arc(s.c,s.r,g0,g,cur?'--now':s.b?'--ink':'--thin',s.b?3.5:cur?2.5:1.3);if(tool)compass(s.c,at(s.c,s.r,g))}
+ else if(s.o=='m'){const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],r=Math.hypot(dx,dy),g0=Math.atan2(dy,dx),g1=s.ang*Math.PI/180;
+  let dg=g1-g0;dg=Math.atan2(Math.sin(dg),Math.cos(dg));
+  const m=cl((u-.3)/.35),d=cl((u-.65)/.35),n=mid(s.a,s.c,m),g=d>0?g1-.2+.4*d:g0+(dg-.2*cl((u-.55)/.1))*m;
+  if(cur&&u<1)line(s.a,s.b,'--red',4);
+  if(d>0)arc(s.c,r,g1-.2,g,cur?'--now':'--thin',cur?3:1.5);
+  if(tool)compass(n,at(n,r,g))}
+ else{const a=[s.a[0]+s.dx,s.a[1]+s.dy],b=[s.b[0]+s.dx,s.b[1]+s.dy],v=s.dx!=0;
+  line(s.a,a,'--red',.7);line(s.b,b,'--red',.7);const e=mid(a,b,u);line(a,e,'--red',1);
+  for(const p of[a,e])line([p[0]-4,p[1]+4],[p[0]+4,p[1]-4],'--red',1.5);
+  if(u==1)txt(s.s,(a[0]+b[0])/2+(v?4:-14),(a[1]+b[1])/2+(v?5:-5),'fill:var(--red);font-size:15px')}}
+const off={1:[-20,-2],2:[7,-6],3:[10,8],4:[-14,22],A:[-22,6],B:[10,6],C:[-16,-8],D:[6,20],O:[8,16],X:[-20,-8],Y:[9,16]};
+const poff={1:[-16,-4],2:[6,-4],3:[6,16],4:[-16,16],A:[-20,5],B:[8,5],C:[-6,-9],D:[-6,21],O:[10,18]};
+function draw(t){$('s').innerHTML='';const s=S[i],last=i==S.length-1,n=s[3].length;
+ txt('Prospetto in vera grandezza',-230,190);
+ if(last){const a=r1*k,b=r2*k;el('path',{d:`M${V.A}A${a} ${a} 0 0 0 ${V.D}A${b} ${b} 0 0 0 ${V.B}A${a} ${a} 0 0 0 ${V.C}A${b} ${b} 0 0 0 ${V.A}Z`,fill:'var(--f3)','fill-opacity':.6})}
+ S.slice(0,i).forEach(p=>p[3].forEach(g=>op(g,1)));
+ s[3].forEach((g,j)=>{const u=cl(t*n-j);op(g,u,true,u>0&&(u<1||j==n-1))});
+ if(i>2){txt('x',V.ax[0]+6,V.ax[1]);txt('z',V.az[0]-16,V.az[1]+8)}
+ S.slice(0,i+1).forEach((p,j)=>(p[4]||[]).forEach(h=>{if(j==i&&n&&t<.99)return;const q=String(h),name=q.replace('p',''),o=q[0]=='p'&&poff[name]||off[name];
+  el('circle',{cx:V[q][0],cy:V[q][1],r:j==i?5:3.5,fill:'var(--paper)',stroke:j==i?'var(--now)':'var(--ink)','stroke-width':2});txt(name,V[q][0]+o[0],V[q][1]+o[1])}))}
+function play(){cancelAnimationFrame(raf);const n=S[i][3].length,time=g=>g.o=='m'?3600:g.o=='a'?1800:g.q?2000:900,dur=n*Math.max(0,...S[i][3].map(time));let t0;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!dur)return draw(1);
+ draw(0);raf=requestAnimationFrame(function f(now){t0??=now;const t=cl((now-t0)/dur);draw(t);if(t<1)raf=requestAnimationFrame(f)})}
+const tts=window.speechSynthesis;
+function stop(){run++;tts&&tts.cancel()}
+function say(){if(!tts){$('msg').textContent='Questo browser non supporta la lettura vocale. Prova Chrome, Edge o Safari.';return}
+ stop();const id=run,v=tts.getVoices().find(v=>v.lang.startsWith('it'));
+ `${S[i][0]}. ${S[i][1]} ${S[i][2]}`.match(/[^.:]+(?:[.:](?!\s)[^.:]*)*[.:]?/g).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='it-IT';if(v)u.voice=v;u.rate=+$('rate').value;
+  u.onerror=e=>{if(id==run&&e.error!='interrupted'&&e.error!='canceled')$('msg').textContent='La voce non è partita. Apri la pagina in Chrome, Edge o Safari e controlla il volume.'};tts.speak(u)})}
+function go(j){stop();i=Math.max(0,Math.min(S.length-1,j));$('n').textContent=`Passo ${i+1} di ${S.length}`;$('t').textContent=S[i][0];$('d').textContent=S[i][1];$('tip').textContent=S[i][2];$('msg').textContent='';
+ $('prev').disabled=!i;$('next').disabled=i==S.length-1;play();if($('auto').checked)say()}
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('again').onclick=play;$('say').onclick=say;$('stop').onclick=stop;
+$('auto').onchange=e=>e.target.checked?say():stop();
+onkeydown=e=>{if(e.target.tagName=='SELECT')return;if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft')go(i-1)};
+go(0);
+</script></body></html>
